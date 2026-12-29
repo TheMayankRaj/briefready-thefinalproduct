@@ -4,7 +4,8 @@
 
 Turn scattered client chats, rough notes, and uploaded documents into clean, structured, editable project briefs—with every requirement linked back to its exact source evidence, open decisions kept visible, and no unapproved silent changes.
 
-**Live Website:** [https://briefready-theadaptivecompiler.ai.studio/](https://briefready-theadaptivecompiler.ai.studio/)
+**Live Website:** [https://briefready-theadaptivecompiler.ai.studio/](https://briefready-theadaptivecompiler.ai.studio/)  
+**GitHub Repository:** [https://github.com/TheMayankRaj/briefready-thefinalproduct](https://github.com/TheMayankRaj/briefready-thefinalproduct)
 
 ---
 
@@ -129,8 +130,8 @@ BriefReady pairs **Live Gemini AI** with a full **built-in Local rules engine** 
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/nidhisharma2007/briefready2.git
-cd briefready2
+git clone https://github.com/TheMayankRaj/briefready-thefinalproduct.git
+cd briefready-thefinalproduct
 
 # 2. Install dependencies
 npm install
