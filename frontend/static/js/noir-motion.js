@@ -107,11 +107,15 @@
   } else {
     try {
       const vh = window.innerHeight || 900;
+      // Read all geometry before mutating classes to avoid forced synchronous layout thrashing.
+      const initiallyVisible = revealItems.map((el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.top < vh * 0.96 && rect.bottom > 0;
+      });
       for (let i = 0; i < revealItems.length; i++) {
         const el = revealItems[i];
         el.classList.add("br-noir-reveal");
-        const rect = el.getBoundingClientRect();
-        if (rect.top < vh * 0.96 && rect.bottom > 0) {
+        if (initiallyVisible[i]) {
           el.classList.add("is-visible");
         }
       }
@@ -594,6 +598,17 @@
   window.addEventListener("pagehide", onPageHide);
   onMediaChange(reducedMotion, onReducedMotionChange);
 
+  const scheduleInitialPlayback = () => {
+    const start = () => {
+      if (document.visibilityState === "visible" && heroVisible) syncPlayback();
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(start, { timeout: 220 });
+    } else {
+      setTimeout(start, 120);
+    }
+  };
+
   if (typeof IntersectionObserver === "function") {
     try {
       heroObserver = new IntersectionObserver(
@@ -601,15 +616,19 @@
           const entry = entries[0];
           if (!entry) return;
           heroVisible = entry.isIntersecting;
-          syncPlayback();
+          if (!loaded && heroVisible) {
+            scheduleInitialPlayback();
+          } else {
+            syncPlayback();
+          }
         },
         { threshold: 0.15 },
       );
       heroObserver.observe(stage);
     } catch {
-      syncPlayback();
+      scheduleInitialPlayback();
     }
   } else {
-    syncPlayback();
+    scheduleInitialPlayback();
   }
 })();
